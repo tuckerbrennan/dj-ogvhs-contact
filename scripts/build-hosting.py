@@ -10,7 +10,7 @@ parser.add_argument('output', type=pathlib.Path)
 args = parser.parse_args()
 commit = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
 files = [root / 'index.html', root / 'contact-config.json']
-files += [p for folder in ('src', 'public') for p in (root / folder).rglob('*') if p.is_file()]
+files += [p for folder in ('src', 'public', 'games') for p in (root / folder).rglob('*') if p.is_file()]
 args.output.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(args.output, 'w', zipfile.ZIP_DEFLATED) as archive:
     for path in sorted(files):
