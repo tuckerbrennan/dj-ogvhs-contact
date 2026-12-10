@@ -1,0 +1,12 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - mkdir -p dist
+        - cp -R index.html contact-config.json games public src dist/
+        - test -s dist/games/privacy/index.html && test -s dist/games/support/index.html
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
